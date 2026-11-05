@@ -9,6 +9,9 @@ reached` once it has more than 1944 elements (`Array Nat`, default options).
 `set_option maxRecDepth 0` does not help: the threshold is identical to the
 default. `maxRecDepth 100000` works.
 
+[ArrayNat.lean](ArrayNat.lean) is the smallest failing case: an `Array Nat`
+literal with 1945 elements.
+
 [NodeMatrix.lean](NodeMatrix.lean) is the original report, reduced to the
 smallest failing case: an `Array (Array Node)` with one row of 1322 elements
 (1321 pass). The `Node` type is not needed; plain `Array Nat` fails too.

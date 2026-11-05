@@ -35,14 +35,15 @@ We generate large literals (tens of thousands of elements) programmatically.
 
 ### Steps to Reproduce
 
-Scripts and results: https://github.com/dranov/lean-bugs/tree/main/maxrecdepth-array-literal
+Files and scripts: https://github.com/dranov/lean-bugs/tree/main/maxrecdepth-array-literal
 
 ```bash
-python3 -c "print('def m : Array Nat := #[' + ', '.join(map(str, range(1945))) + ']')" > T.lean
-lean T.lean                                              # error: maximum recursion depth has been reached
-lean <(echo 'set_option maxRecDepth 0'; cat T.lean)      # same error
-lean <(echo 'set_option maxRecDepth 100000'; cat T.lean) # ok
+lean ArrayNat.lean                                              # error: maximum recursion depth has been reached
+lean <(echo 'set_option maxRecDepth 0'; cat ArrayNat.lean)      # same error
+lean <(echo 'set_option maxRecDepth 100000'; cat ArrayNat.lean) # ok
 ```
+
+`ArrayNat.lean` is a single line, `def m : Array Nat := #[0, 1, 2, ..., 1944]`.
 
 ### Expected behavior
 
