@@ -1,0 +1,11 @@
+name = "linkOrder"
+defaultTargets = ["Downstream"]
+
+[[lean_lib]]
+name = "Upstream"
+roots = []
+globs = ["Upstream.+"]
+precompileLibrary = true
+
+[[lean_lib]]
+name = "Downstream"
